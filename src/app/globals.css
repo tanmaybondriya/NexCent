@@ -1,26 +1,233 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── Google Fonts ───────────────────────────────────────────── */
+/* Using next/font in layout.tsx — no @import needed here */
+
+/* ─── Design Tokens ──────────────────────────────────────────── */
+@theme {
+  /* ── Neutral ── */
+  --color-black: #263238;
+  --color-d-grey: #4d4d4d;
+  --color-grey: #717171;
+  --color-l-grey: #89939e;
+  --color-grey-blue: #abbed1;
+  --color-silver: #f5f7fa;
+  --color-white: #ffffff;
+
+  /* ── Primary / Secondary / Info ── */
+  --color-primary: #4caf4f;
+  --color-secondary: #263238;
+  --color-info: #2194f3;
+
+  /* ── Green Shades ── */
+  --color-shade-1: #43a046;
+  --color-shade-2: #388e3b;
+  --color-shade-3: #237d31;
+  --color-shade-4: #1b5e1f;
+  --color-shade-5: #103e13;
+
+  /* ── Green Tints ── */
+  --color-tint-1: #66bb69;
+  --color-tint-2: #81c784;
+  --color-tint-3: #a5d6a7;
+  --color-tint-4: #c8e6c9;
+  --color-tint-5: #e8f5e9;
+
+  /* ── Action ── */
+  --color-warning: #fbc02d;
+  --color-error: #e53835;
+  --color-success: #2e7d31;
+
+  /* ── Semantic aliases (used throughout components) ── */
+  --color-bg-primary: var(--color-white);
+  --color-bg-section: var(--color-silver);
+  --color-bg-card: var(--color-white);
+
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-grey);
+  --color-text-muted: var(--color-l-grey);
+
+  --color-border: var(--color-grey-blue);
+  --color-border-subtle: var(--color-silver);
+
+  /* ── Typography ── */
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* ── Font sizes (from Figma type scale) ── */
+  --text-h1: 4rem; /* 64px, line-height: 76px */
+  --text-h2: 2.25rem; /* 36px, line-height: 44px */
+  --text-h3: 1.75rem; /* 28px, line-height: 36px */
+  --text-h4: 1.25rem; /* 20px, line-height: 28px */
+
+  --text-body-1: 1.125rem; /* 18px, line-height: 28px */
+  --text-body-2: 1rem; /* 16px, line-height: 24px */
+  --text-body-3: 0.875rem; /* 14px, line-height: 20px */
+  --text-body-4: 0.75rem; /* 12px, line-height: 16px */
+
+  /* ── Spacing / Layout ── */
+  --spacing-section: 5rem;
+  --max-width-content: 1200px;
+
+  /* ── Radius ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* ── Transitions ── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ─── Base Reset ─────────────────────────────────────────────── */
+/* *,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+} */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body-2);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── Typography Base ────────────────────────────────────────── */
+h1 {
+  font-size: var(--text-h1);
+  line-height: 76px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: 44px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 36px;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: var(--text-h4);
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+p {
+  color: var(--color-text-secondary);
+}
+
+a {
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+/* ─── Layout Utilities ───────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section {
+  padding-block: var(--spacing-section);
+}
+
+/* ─── Button Utilities ───────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--text-body-2);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth),
+    transform var(--duration-fast) var(--ease-bounce);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-shade-1);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body-2);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-tint-4);
+  color: var(--color-shade-4);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-silver);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-grey-blue);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
 }

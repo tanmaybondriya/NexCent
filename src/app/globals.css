@@ -10,7 +10,7 @@
   --color-d-grey: #4d4d4d;
   --color-grey: #717171;
   --color-l-grey: #89939e;
-  --color-grey-blue: #abbed1;
+  --color-grey-blue: #abbed1; 
   --color-silver: #f5f7fa;
   --color-white: #ffffff;
 
@@ -132,7 +132,7 @@ h3 {
 
 h4 {
   font-size: var(--text-h4);
-  line-height: 28px;
+  line-height: 26px;
   font-weight: 600;
   color: var(--color-text-primary);
 }
